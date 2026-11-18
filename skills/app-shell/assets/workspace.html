@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<!-- interactive-widget=resizes-content: where the browser supports it, the on-screen keyboard
+		     makes the window shorter instead of covering the field at the bottom -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+		<title>Workspace</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<style>
+			/* This example's own content. Not part of the shell. */
+			.messages {
+				display: flex;
+				flex-direction: column;
+				gap: 0.75rem;
+				margin: 0;
+				padding: 1rem var(--shell-gutter);
+				list-style: none;
+			}
+			.messages li {
+				max-width: 34rem;
+				padding: 0.625rem 0.875rem;
+				border-radius: 1rem;
+				background: var(--shell-recess);
+			}
+			.composer {
+				display: flex;
+				gap: 0.5rem;
+				padding: 0.75rem var(--shell-gutter);
+				border-top: 1px solid var(--shell-line);
+			}
+			.composer input {
+				flex: 1;
+				min-width: 0;
+				min-height: 2.75rem;
+				padding-inline: 0.875rem;
+				border: 1px solid var(--shell-line);
+				border-radius: 999px;
+				background: var(--shell-surface);
+				color: inherit;
+				/* 16px: iOS zooms the page when a smaller field takes focus */
+				font: inherit;
+			}
+		</style>
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="workspace">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="#today">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
+							<span>Today</span>
+						</a>
+					</li>
+					<li>
+						<a href="#projects">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
+							<span>Projects</span>
+						</a>
+					</li>
+					<li>
+						<a href="#inbox" aria-current="page">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7.5 13h-15z" /></svg>
+							<span>Inbox</span>
+						</a>
+					</li>
+					<li>
+						<a href="#settings">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
+							<span>Settings</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<header class="shell-bar">
+				<h1 class="shell-title">Inbox</h1>
+			</header>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<ol class="shell-scroll messages">
+					<li>The window doesn't scroll here. Only this list does.</li>
+					<li>The field below stays where it is, at the lower edge.</li>
+					<li>Use this for a conversation, a map, an editor, or two panes side by side.</li>
+					<li>Message 4</li>
+					<li>Message 5</li>
+					<li>Message 6</li>
+					<li>Message 7</li>
+					<li>Message 8</li>
+					<li>Message 9</li>
+					<li>Message 10</li>
+					<li>Message 11</li>
+					<li>Message 12</li>
+					<li>Message 13</li>
+					<li id="last">Message 14, the last</li>
+				</ol>
+				<form class="composer" action="#content">
+					<input type="text" aria-label="Message" placeholder="Write a message" />
+				</form>
+			</main>
+		</div>
+	</body>
+</html>

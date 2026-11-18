@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Page</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<style>
+			/* This example's own content. Not part of the shell. */
+			.rows {
+				margin: 1.5rem 0 0;
+				padding: 0;
+				list-style: none;
+			}
+			.rows li {
+				padding-block: 0.625rem;
+				border-top: 1px solid var(--shell-line);
+			}
+			.lead {
+				margin: 0 0 0.75rem;
+				color: var(--shell-muted);
+			}
+		</style>
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="page">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="#today" aria-current="page">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
+							<span>Today</span>
+						</a>
+					</li>
+					<li>
+						<a href="#projects">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
+							<span>Projects</span>
+						</a>
+					</li>
+					<li>
+						<a href="#inbox">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7.5 13h-15z" /></svg>
+							<span>Inbox</span>
+						</a>
+					</li>
+					<li>
+						<a href="#settings">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
+							<span>Settings</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<header class="shell-bar">
+				<h1 class="shell-title">Today</h1>
+				<button type="button" class="shell-action" aria-label="Add">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+				</button>
+			</header>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<div class="shell-page">
+					<p class="lead">Scroll this page.</p>
+					<p>
+						The whole document scrolls. The bar stays at the top, and the places stay in reach: a row at
+						the bottom below 600 pixels, a column on the side from there.
+					</p>
+					<p>The last row is never under the bar at the bottom: that bar takes its own space.</p>
+					<ol class="rows">
+						<li>Row 1</li>
+						<li>Row 2</li>
+						<li>Row 3</li>
+						<li>Row 4</li>
+						<li>Row 5</li>
+						<li>Row 6</li>
+						<li>Row 7</li>
+						<li>Row 8</li>
+						<li>Row 9</li>
+						<li>Row 10</li>
+						<li>Row 11</li>
+						<li>Row 12</li>
+						<li>Row 13</li>
+						<li>Row 14</li>
+						<li>Row 15</li>
+						<li>Row 16</li>
+						<li>Row 17</li>
+						<li>Row 18</li>
+						<li>Row 19</li>
+						<li>Row 20</li>
+						<li>Row 21</li>
+						<li>Row 22</li>
+						<li>Row 23</li>
+						<li id="last">Row 24, the last</li>
+					</ol>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>

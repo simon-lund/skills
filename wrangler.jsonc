@@ -1,0 +1,16 @@
+// skills.simon-lund.com: the manifest as the front page and one page per skill, as a SvelteKit
+// app on a Worker. Every page is prerendered; the skills themselves install from the repository
+// (`npx skills add simon-lund/skills`), not from here.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "simon-lund-skills",
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": ["nodejs_als"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"routes": [{ "pattern": "skills.simon-lund.com", "custom_domain": true }],
+	"observability": { "enabled": true }
+}

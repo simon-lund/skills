@@ -1,0 +1,83 @@
+/** The repository the skills install from, as the skills CLI takes it: owner/name on GitHub. */
+export const REPOSITORY = 'simon-lund/skills';
+
+/** The library's contents: one entry per folder in skills/, each with a page under /skills. */
+export interface Entry {
+	/** The skill's name: its folder, its path under /skills, what `--skill` takes. */
+	name: string;
+	/** One line: what it does, in the words of its page. */
+	tagline: string;
+	/**
+	 * The rules of the manifest it applies: `all`, or one phrase per rule. A phrase is a few words
+	 * of the rule's own text and has to match exactly one rule, so a reworded rule fails the build
+	 * here instead of leaving a link that points at nothing.
+	 */
+	rules: 'all' | string[];
+}
+
+export const catalogue: Entry[] = [
+	{
+		name: 'app-shell',
+		tagline: 'The frame of an app: places, bar and content, and which of them scrolls.',
+		rules: [
+			'Tablet portrait goes with regular',
+			"use the platform's patterns before inventing one",
+			"Measure, don't eyeball",
+			'Every fix becomes a rule or a token',
+			'Check light and dark'
+		]
+	},
+	{
+		name: 'less-but-better',
+		tagline: 'Applies the manifest to whatever is being designed or reviewed.',
+		rules: 'all'
+	},
+	{
+		name: 'make-a-deck',
+		tagline: 'A slide deck that takes the form of its topic instead of a template.',
+		rules: [
+			'Defaults are not an idea',
+			'One job per screen',
+			'Nothing fakes status or progress',
+			"Measure, don't eyeball"
+		]
+	},
+	{
+		name: 'mike',
+		tagline: "Marketing feedback through Mike Markkula's three questions: empathy, focus, impute.",
+		rules: []
+	},
+	{
+		name: 'screen-sense',
+		tagline: 'Checks that a screen makes sense before judging how it looks.',
+		rules: [
+			'start from the moment',
+			'One job per screen',
+			'A control looks like what it does',
+			'design every state',
+			'keep local errors local',
+			'give every layer a visible way out',
+			'act, then offer Undo',
+			'keep one vocabulary for acts'
+		]
+	}
+];
+
+/** A skill I use and did not write: credited and linked, never republished. */
+export interface Credit {
+	name: string;
+	/** owner/name on GitHub, where it installs from. */
+	source: string;
+	/** What it is for, after its own description. */
+	what: string;
+}
+
+export const credits: Credit[] = [
+	{ name: 'emil-design-eng', source: 'emilkowalski/skills', what: 'Interface polish, component design and the details that make software feel right.' },
+	{ name: 'animate', source: 'emilkowalski/skills', what: 'Motion: whether to animate at all, then tool, curve and duration.' },
+	{ name: 'impeccable', source: 'pbakaus/impeccable', what: 'Designing, critiquing and polishing a frontend interface.' },
+	{ name: 'writing-shape', source: 'mattpocock/skills', what: 'Shaping a file of raw notes into an article.' },
+	{ name: 'blog-writing-guide', source: 'getsentry/skills', what: 'Writing and reviewing engineering blog posts.' },
+	{ name: 'copywriting', source: 'coreyhaines31/marketingskills', what: 'Marketing copy for a page.' },
+	{ name: 'find-skills', source: 'vercel-labs/skills', what: 'Finding a skill that already exists.' }
+];

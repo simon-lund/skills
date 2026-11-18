@@ -1,0 +1,40 @@
+{
+	"name": "skills",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@11.0.5",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "node scripts/sync.js --check && vite build",
+		"preview": "wrangler dev",
+		"deploy": "pnpm run build && wrangler deploy",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "node scripts/sync.js --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"sync": "node scripts/sync.js"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20260101.0",
+		"@sveltejs/adapter-cloudflare": "^8.0.2",
+		"@sveltejs/kit": "^3.0.0",
+		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"@tailwindcss/vite": "4.3.3",
+		"@types/node": "^24.19.2",
+		"gray-matter": "^4.0.3",
+		"marked": "^16.0.0",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.6.0",
+		"tailwindcss": "4.3.3",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.0",
+		"wrangler": "^4.151.0"
+	},
+	"dependencies": {
+		"clsx": "^2.1.1",
+		"tailwind-merge": "^3.7.0"
+	}
+}
