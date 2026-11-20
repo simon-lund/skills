@@ -7,6 +7,7 @@
  *   <a class="shell-skip" href="#content">Skip to content</a>
  *   <div class="shell" data-shell="page">            page: the document scrolls
  *     <nav class="shell-nav" aria-label="Main">      workspace: the window is fixed, a part scrolls
+ *                                                    split: a workspace from 600px, a page below
  *       <ul class="shell-places"> <li><a href aria-current="page"><svg/><span>Name</span></a>
  *     <header class="shell-bar"> <h1 class="shell-title"> <button class="shell-action">
  *     <main class="shell-content" id="content" tabindex="-1">
@@ -226,7 +227,8 @@ body {
 	white-space: nowrap;
 }
 
-/* The glyph in a pill: where you are shows at a glance, not as a slightly darker grey. */
+/* The glyph in a pill: where you are shows at a glance, not as a slightly darker grey.
+   aria-current is "page" on the place's own page and "true" on a page inside it. */
 .shell-places svg {
 	box-sizing: content-box;
 	width: 1.5rem;
@@ -235,12 +237,12 @@ body {
 	border-radius: 999px;
 }
 
-.shell-places a[aria-current='page'] {
+.shell-places a:is([aria-current='page'], [aria-current='true']) {
 	color: var(--shell-text);
 	font-weight: 600;
 }
 
-.shell-places a[aria-current='page'] svg {
+.shell-places a:is([aria-current='page'], [aria-current='true']) svg {
 	background: var(--shell-current);
 }
 
@@ -316,12 +318,12 @@ body {
 		border-radius: 0;
 	}
 
-	.shell-places a[aria-current='page'],
-	.shell-places a[aria-current='page'] svg {
+	.shell-places a:is([aria-current='page'], [aria-current='true']),
+	.shell-places a:is([aria-current='page'], [aria-current='true']) svg {
 		background: none;
 	}
 
-	.shell-places a[aria-current='page'] {
+	.shell-places a:is([aria-current='page'], [aria-current='true']) {
 		background: var(--shell-current);
 	}
 
@@ -358,8 +360,10 @@ html:has(.shell[data-shell='workspace']) {
 	min-height: 0;
 }
 
-/* The part that scrolls. Everything beside it in the content (a composer, a toolbar) stays. */
-.shell-scroll {
+/* The part that scrolls. Everything beside it in the content (a composer, a toolbar) stays.
+   Only inside a fixed window: in a page it must not be a scroller, or sticky parts inside it
+   stop sticking. */
+.shell[data-shell='workspace'] .shell-scroll {
 	flex: 1;
 	min-height: 0; /* TRAP: as above, for a flex child */
 	overflow: auto;
@@ -373,6 +377,46 @@ html:has(.shell[data-shell='workspace']) {
 
 @media (min-width: 37.5em) {
 	.shell[data-shell='workspace'] .shell-nav {
+		align-self: stretch;
+		height: auto;
+		min-height: 0;
+	}
+}
+
+/* ---- Split: two panes side by side that are one pane on a phone ---- */
+
+/* The kind of scrolling follows the number of panes. From 600px the frame is a workspace, the
+   same rules as above, so each pane can scroll on its own. Below, one pane shows at a time and
+   the frame is a page. The panes themselves are app-navigation's. */
+@media (min-width: 37.5em) {
+	html:has(.shell[data-shell='split']) {
+		overflow: hidden;
+		scrollbar-gutter: auto;
+		overscroll-behavior: none;
+	}
+
+	.shell[data-shell='split'] {
+		height: 100vh;
+		height: 100dvh;
+		min-height: 0;
+	}
+
+	.shell[data-shell='split'] .shell-content {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+	}
+
+	.shell[data-shell='split'] .shell-scroll {
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+		scrollbar-gutter: stable;
+	}
+
+	.shell[data-shell='split'] .shell-nav {
+		position: static;
 		align-self: stretch;
 		height: auto;
 		min-height: 0;

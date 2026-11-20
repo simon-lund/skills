@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
-import { manifestCopyInSync, manifestPath, readManifest, readSkills, skillsDir } from './scripts/content.js';
+import { manifestPath, readManifest, readSkills, skillsDir, staleCopies } from './scripts/content.js';
 
 /**
  * `virtual:manifest` is MANIFEST.md as parts and rules, `virtual:skills` is every skill in
@@ -25,8 +25,7 @@ function content(): Plugin {
 			return `export default ${JSON.stringify(source())};`;
 		},
 		buildStart() {
-			if (!manifestCopyInSync())
-				this.warn('skills/less-but-better/references/manifest.md is behind MANIFEST.md: run `pnpm sync`.');
+			for (const copy of staleCopies()) this.warn(`${copy.to} is behind ${copy.from}: run \`pnpm sync\`.`);
 		},
 		// a change to the manifest or to a skill: read both again and show the page anew
 		configureServer(server) {

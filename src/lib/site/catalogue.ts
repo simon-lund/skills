@@ -13,18 +13,42 @@ export interface Entry {
 	 * here instead of leaving a link that points at nothing.
 	 */
 	rules: 'all' | string[];
+	/**
+	 * The examples its page runs: HTML files among the skill's assets, each with the name of its
+	 * tab. The page shows each in a phone-wide and a desktop-wide window.
+	 */
+	demos?: { file: string; label: string }[];
 }
 
 export const catalogue: Entry[] = [
 	{
 		name: 'app-shell',
 		tagline: 'The frame of an app: places, bar and content, and which of them scrolls.',
+		demos: [
+			{ file: 'assets/page.html', label: 'Page' },
+			{ file: 'assets/workspace.html', label: 'Workspace' }
+		],
 		rules: [
 			'Tablet portrait goes with regular',
 			"use the platform's patterns before inventing one",
 			"Measure, don't eyeball",
 			'Every fix becomes a rule or a token',
 			'Check light and dark'
+		]
+	},
+	{
+		name: 'app-navigation',
+		tagline: 'The way between screens: an address for each, Back, and a list beside its detail.',
+		demos: [
+			{ file: 'assets/index.html', label: 'List and detail' },
+			{ file: 'assets/settings.html', label: 'Pushed page' }
+		],
+		rules: [
+			'give every layer a visible way out',
+			'put a control next to Back',
+			'add a screen per idea',
+			'Tablet portrait goes with regular',
+			"use the platform's patterns before inventing one"
 		]
 	},
 	{

@@ -56,6 +56,4 @@ export interface SkillFile {
 	references: { path: string; html: string }[];
 	/** The base code it ships (CSS, HTML, scripts), as text. */
 	assets: { path: string; code: string }[];
-	/** Its HTML examples, each as one self-contained document, named by its <title>. */
-	demos: { path: string; title: string; html: string }[];
 }

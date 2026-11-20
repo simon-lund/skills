@@ -43,6 +43,7 @@ what it is, why, and shows the text itself.**
 | --- | --- | --- |
 | `MANIFEST.md` | `scripts/content.js` | the front page: parts, and every list item as a rule with an anchor |
 | `MANIFEST.md` | `pnpm sync` | `skills/less-but-better/references/manifest.md`, so the installed skill is self-contained |
+| `skills/app-shell/assets/app-shell.css` | `pnpm sync` | `skills/app-navigation/assets/app-shell.css`: the CLI installs each skill's folder alone, so a skill carries what it stands on |
 | `skills/<name>/SKILL.md` | `scripts/content.js` | the skill's page: its description and its text |
 | `src/lib/site/catalogue.ts` | `library.ts` | the list of skills, each with a tagline and the rules it applies |
 
@@ -53,8 +54,8 @@ Three things fail the build instead of going out wrong:
 - **A rule that moved:** the catalogue and the figures name a rule by a phrase of its text, and a
   phrase has to match exactly one rule. Reword a rule in `MANIFEST.md` and the build names the
   skill that pointed at it.
-- **A stale copy:** `pnpm build` and `pnpm check` stop when the manifest in `less-but-better` is
-  behind `MANIFEST.md`.
+- **A stale copy:** `pnpm build` and `pnpm check` stop when a copy (the list is `copies` in
+  `scripts/content.js`) is behind its source.
 
 Folders, catalogue and pages have to be the same set: a skill without a page, or a page without a
 skill, also stops the build.
@@ -66,7 +67,8 @@ skill, also stops the build.
 | `MANIFEST.md` | the manifest |
 | `skills/<name>/` | one skill: `SKILL.md`, `references/` for what it reads on demand, `assets/` for base code it ships (CSS, HTML). Only what an agent needs: the CLI installs the whole folder |
 | `scripts/content.js` | reads the manifest and the skills; `vite.config.ts` hands them to the pages as `virtual:manifest` and `virtual:skills` |
-| `scripts/sync.js` | `pnpm sync`: the manifest into `less-but-better`; `--check` only tells |
+| `scripts/sync.js` | `pnpm sync`: writes the copies; `--check` only tells |
+| `src/routes/demos/` | every file of a skill's `assets/` as a real page, e.g. `/demos/app-navigation/assets/index.html` |
 | `src/lib/site/` | the site's own parts: the sidebar, the rule list, the copyable command, `frame.svelte` (a document in a window of a set width), `skill/` (the parts of a skill's page), `figure/` (a rule as a picture) |
 | `src/lib/figures/` | one file per figure, and `index.ts`, which says which rule each belongs to |
 | `src/routes/+page.svelte` | the front page |
@@ -79,7 +81,7 @@ Node 24 and pnpm 11, from the repository's root:
 ```sh
 pnpm install
 pnpm dev                 # http://localhost:5175
-pnpm sync                # after changing MANIFEST.md
+pnpm sync                # after changing MANIFEST.md or app-shell.css
 pnpm check               # the copy is current, every skill loads, svelte-check
 pnpm build               # the site into .svelte-kit/cloudflare
 pnpm deploy              # … and wrangler deploy to skills.simon-lund.com
@@ -101,12 +103,17 @@ folder as plain files, on port 5176).
    Why it exists, Where it came from (the real moment, with its date), The rules behind it, How to
    tell it works, The skill. Only what happened goes on the page: no invented incident.
 
-A pattern skill (`app-shell` is the first) also ships base code. Put it in `assets/`: plain CSS,
-and one HTML file per example that links the CSS beside it and carries a `<title>`. Put `SkillDemo`
-under `SkillTrigger` and the page runs every example in a phone-wide window and a desktop-wide
-one, from the same files an agent copies; `SkillText` lists the code. Test an example on its own
-with the launch config `skills-assets` (http://localhost:5176/<name>/assets/<file>.html): a size
-class is a width, so it has to be seen in a real window, not only in the page's frames.
+A pattern skill (`app-shell`, `app-navigation`) also ships base code. Put it in `assets/`: plain
+CSS, and HTML pages that link the CSS beside them and each other. Every link in an example leads
+to a page that exists. Name the pages to open first as `demos` in the skill's catalogue entry, and
+put `SkillDemo` under `SkillTrigger`: the page then shows each in a phone-wide window and a
+desktop-wide one, from the same files an agent copies, and follows the links inside them.
+`SkillText` lists the code.
+
+The frames run no script and never load an address (the browser inside Claude's desktop app
+refuses that), so test an example as a real page too: under `/demos/` on the site, or with the
+launch config `skills-assets` (http://localhost:5176/<name>/assets/<file>.html). A size class is a
+width, so it has to be seen in a real window, not only in the page's frames.
 
 ## Adding a figure
 

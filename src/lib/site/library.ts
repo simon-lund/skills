@@ -34,6 +34,9 @@ export const skills: Skill[] = catalogue.map((entry) => {
 	const file = files.find((f) => f.name === entry.name);
 	if (!file) throw new Error(`catalogue.ts lists "${entry.name}", and skills/${entry.name}/SKILL.md is missing`);
 	if (!pages.includes(entry.name)) throw new Error(`"${entry.name}" has no page: src/routes/skills/${entry.name}/+page.svelte`);
+	for (const demo of entry.demos ?? [])
+		if (!file.assets.some((asset) => asset.path === demo.file))
+			throw new Error(`catalogue.ts: "${entry.name}" runs ${demo.file}, and skills/${entry.name}/${demo.file} is missing`);
 	return { ...file, ...entry, rules: entry.rules === 'all' ? 'all' : entry.rules.map(rule) };
 });
 

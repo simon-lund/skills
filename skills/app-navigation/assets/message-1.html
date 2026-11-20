@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Lunch on Friday? · Inbox · Mail</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<link rel="stylesheet" href="app-navigation.css" />
+		<link rel="stylesheet" href="example.css" />
+		<script src="back.js" defer></script>
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="split">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="index.html" aria-current="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7.5 13h-15z" /></svg>
+							<span>Inbox</span>
+						</a>
+					</li>
+					<li>
+						<a href="settings.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
+							<span>Settings</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<div class="shell-split" data-open>
+					<section class="shell-pane" data-pane="list" aria-labelledby="list-title">
+						<header class="shell-bar">
+							<h2 class="shell-title" id="list-title">Inbox</h2>
+						</header>
+						<ul class="shell-scroll rows">
+						<li>
+							<a href="message-1.html" aria-current="page">
+								<span class="name">Lunch on Friday?</span>
+								<span class="from">Anna</span>
+							</a>
+						</li>
+						<li>
+							<a href="message-2.html">
+								<span class="name">Your invoice for October</span>
+								<span class="from">Billing</span>
+							</a>
+						</li>
+						<li>
+							<a href="message-3.html">
+								<span class="name">Welcome</span>
+								<span class="from">The team</span>
+							</a>
+						</li>
+						</ul>
+					</section>
+
+					<article class="shell-pane" data-pane="detail" aria-labelledby="message-title">
+						<header class="shell-bar">
+							<a class="shell-back" href="index.html" aria-label="Back to Inbox">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6" /></svg>
+								<span>Inbox</span>
+							</a>
+							<h1 class="shell-title" id="message-title">Lunch on Friday?</h1>
+						</header>
+						<div class="shell-scroll">
+							<div class="shell-page">
+								<p class="from">From Anna</p>
+								<p>Are you free on Friday? The place by the river has a table at half past twelve.</p>
+								<p>Say yes and I'll book it.</p>
+							</div>
+						</div>
+					</article>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>

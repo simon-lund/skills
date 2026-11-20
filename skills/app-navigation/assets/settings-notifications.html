@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Notifications · Settings · Mail</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<link rel="stylesheet" href="app-navigation.css" />
+		<link rel="stylesheet" href="example.css" />
+		<script src="back.js" defer></script>
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="page">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="index.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l7.5 13h-15z" /></svg>
+							<span>Inbox</span>
+						</a>
+					</li>
+					<li>
+						<a href="settings.html" aria-current="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14" /></svg>
+							<span>Settings</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<header class="shell-bar">
+				<a class="shell-back" href="settings.html" aria-label="Back to Settings">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6" /></svg>
+					<span>Settings</span>
+				</a>
+				<h1 class="shell-title">Notifications</h1>
+			</header>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<div class="shell-page">
+					<p>
+						This is a page pushed onto Settings. Back, at the start of the bar, leads to Settings. It is a
+						link, so it also works when you open this address directly.
+					</p>
+					<p>
+						On a phone Back is a key with a chevron. On a wide window it says where it goes. Settings
+						stays marked in the places, because this page is inside it.
+					</p>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>

@@ -2,7 +2,7 @@
 // installs). vite.config.ts hands both to the pages as virtual modules; sync.js uses the same
 // functions, so the site, the check and the generated copy never read the files differently.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
@@ -15,8 +15,6 @@ import { Marked } from 'marked';
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const manifestPath = join(root, 'MANIFEST.md');
 export const skillsDir = join(root, 'skills');
-/** The manifest as the skill `less-but-better` carries it, so the skill works where it is installed. */
-export const manifestCopyPath = join(skillsDir, 'less-but-better', 'references', 'manifest.md');
 
 /** @param {string} text */
 const slug = (text) =>
@@ -211,12 +209,10 @@ export function readSkills() {
 						path,
 						html: renderer({ headingOffset: 3 }).document(readFileSync(join(skillsDir, name, path), 'utf8'))
 					})),
-				// the base code it ships, as text
+				// the base code it ships, as text; the site also serves each file under /demos
 				assets: files
 					.filter((path) => CODE.test(path))
-					.map((path) => ({ path, code: readFileSync(join(skillsDir, name, path), 'utf8') })),
-				// every HTML example among them, as one document an iframe can show
-				demos: files.filter((path) => path.endsWith('.html')).map((path) => demo(join(skillsDir, name), path))
+					.map((path) => ({ path, code: readFileSync(join(skillsDir, name, path), 'utf8') }))
 			};
 		});
 }
@@ -224,29 +220,31 @@ export function readSkills() {
 const CODE = /\.(css|html|js|ts|svelte|json|sh|py)$/;
 
 /**
- * An HTML example with the stylesheets beside it written into it, so it runs without its folder.
- * Its <title> names it on the page.
- * @param {string} dir the skill's folder
- * @param {string} path the example, from that folder
+ * Files a skill carries as a copy, because the CLI installs each skill's folder on its own and a
+ * skill has to work where it lands. One source each; `pnpm sync` writes the copies and the build
+ * stops when one is behind. Paths are from the repository's root.
  */
-function demo(dir, path) {
-	const html = readFileSync(join(dir, path), 'utf8');
-	const beside = dirname(join(dir, path));
-	return {
-		path,
-		title: /<title>([^<]*)<\/title>/.exec(html)?.[1].trim() || path,
-		html: html.replace(
-			/<link rel="stylesheet" href="([^":]+)"\s*\/?>/g,
-			(_link, href) => `<style>\n${readFileSync(join(beside, href), 'utf8')}</style>`
-		)
-	};
-}
+export const copies = [
+	{
+		// the manifest, for the skill that applies it
+		from: 'MANIFEST.md',
+		to: 'skills/less-but-better/references/manifest.md',
+		note: '<!-- Generated from MANIFEST.md at the root of github.com/simon-lund/skills by `pnpm sync`. Edit the source, never this copy. -->\n\n'
+	},
+	{
+		// the frame, for the skill whose examples stand in it
+		from: 'skills/app-shell/assets/app-shell.css',
+		to: 'skills/app-navigation/assets/app-shell.css',
+		note: '/* Generated from the skill app-shell (assets/app-shell.css) by `pnpm sync`. Edit the source, never this copy. */\n\n'
+	}
+];
 
-const COPY_NOTE =
-	'<!-- Generated from MANIFEST.md at the root of github.com/simon-lund/skills by `pnpm sync`. Edit the source, never this copy. -->\n\n';
+/** @param {(typeof copies)[number]} copy what its `to` has to hold */
+export const copyContent = (copy) => copy.note + readFileSync(join(root, copy.from), 'utf8');
 
-/** What skills/less-but-better/references/manifest.md has to hold. */
-export const manifestCopy = () => COPY_NOTE + readFileSync(manifestPath, 'utf8');
+/** @param {(typeof copies)[number]} copy */
+export const copyInSync = (copy) =>
+	existsSync(join(root, copy.to)) && readFileSync(join(root, copy.to), 'utf8') === copyContent(copy);
 
-export const manifestCopyInSync = () =>
-	existsSync(manifestCopyPath) && readFileSync(manifestCopyPath, 'utf8') === manifestCopy();
+/** The copies that are behind their source. */
+export const staleCopies = () => copies.filter((copy) => !copyInSync(copy));

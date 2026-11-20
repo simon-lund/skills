@@ -4,17 +4,37 @@
 	import { pageSkill } from './skill.svelte';
 
 	/**
-	 * The skill's base code, running: each HTML example in its assets, in a phone-wide window and a
+	 * The skill's base code, running: each example the catalogue names, in a phone-wide window and a
 	 * desktop-wide one. Side by side at one scale where the page has the room; otherwise the phone
-	 * at its real size above the desktop. The files shown are the files an agent copies.
+	 * at its real size above the desktop. The frames show the files an agent copies, and a link in
+	 * an example leads to its next page. The same files are real pages under /demos, where the
+	 * browser's own Back and the example's scripts work too.
 	 */
 	const current = pageSkill();
 	const s = $derived(current());
 
 	const id = $props.id();
-	const tabs = $derived(s.demos.map((demo, i) => ({ value: String(i), label: demo.title })));
+	const demos = $derived(s.demos ?? []);
+	const tabs = $derived(demos.map((demo, i) => ({ value: String(i), label: demo.label })));
 	let shown = $state('0');
-	const demo = $derived(s.demos[Number(shown)] ?? s.demos[0]);
+	const demo = $derived(demos[Number(shown)] ?? demos[0]);
+
+	// Every HTML file beside the example, as one document for a frame: the stylesheets it links
+	// written into it, its scripts left out. A frame here runs no script, and the browser inside
+	// Claude's desktop app loads no address into a frame at all.
+	const folder = $derived(demo ? demo.file.slice(0, demo.file.lastIndexOf('/') + 1) : '');
+	const pages = $derived.by(() => {
+		const beside = new Map(s.assets.filter((a) => a.path.startsWith(folder)).map((a) => [a.path.slice(folder.length), a.code]));
+		const whole = (html: string) =>
+			html
+				.replace(/<link rel="stylesheet" href="([^":]+)"\s*\/?>/g, (link, href) =>
+					beside.has(href) ? `<style>\n${beside.get(href)}</style>` : link
+				)
+				.replace(/[ \t]*<script\b[^>]*><\/script>\n?/g, '');
+		return Object.fromEntries(
+			s.assets.filter((a) => a.path.startsWith(folder) && a.path.endsWith('.html')).map((a) => [a.path, whole(a.code)])
+		);
+	});
 
 	// One window per size class: a phone, and the smallest common desktop width.
 	const sizes = [
@@ -39,8 +59,14 @@
 			<div class="grid gap-x-4 gap-y-6 @3xl:grid-cols-[375fr_1024fr]">
 				{#each sizes as size (size.name)}
 					<figure class="m-0 mx-auto flex w-full min-w-0 flex-col gap-2" style:max-width="{size.width}px">
-						{#key demo.path}
-							<Frame html={demo.html} width={size.width} height={size.height} title="{demo.title}, {size.name.toLowerCase()}" />
+						{#key demo.file}
+							<Frame
+								{pages}
+								start={demo.file}
+								width={size.width}
+								height={size.height}
+								title="{demo.label}, {size.name.toLowerCase()}"
+							/>
 						{/key}
 						<figcaption class="text-muted-foreground font-mono text-xs">{size.name}, {size.width} wide</figcaption>
 					</figure>
@@ -48,8 +74,14 @@
 			</div>
 		</div>
 		<p class="text-muted-foreground m-0 max-w-prose text-sm">
-			The same file in two windows. Scroll inside each: this is <code class="font-mono text-[0.85em]">{demo.path}</code>
-			as the skill ships it.
+			The same file in two windows, as the skill ships it:
+			<code class="font-mono text-[0.85em]">{demo.file}</code>. Scroll each and follow its links.
+			<a
+				href="/demos/{s.name}/{demo.file}"
+				class="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4"
+				>Open it on its own</a
+			>
+			to use it with the browser's Back.
 		</p>
 	</section>
 {/if}

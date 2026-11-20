@@ -30,6 +30,11 @@ Default to a page. Take a workspace only when one part of the screen has to stay
 scrolls. Never mix them: a window that scrolls around a box that also scrolls is the most common
 fault in a generated layout.
 
+One screen is both, by width: two panes side by side that are a single pane on a phone, such as
+a list beside the thing chosen from it. Set `data-shell="split"`. From 600px it is a workspace,
+so each pane scrolls on its own; below, one pane shows at a time and it is a page. The panes and
+the way between them are the skill `app-navigation`.
+
 ### The places
 
 List the top-level places in order, each with one or two words and a glyph. The same list is the
@@ -50,7 +55,7 @@ Don't repeat it as a heading at the top of the content.
 
 ## 2. Copy the base
 
-- `assets/app-shell.css`: the frame, about 400 lines with its comments. Copy it whole.
+- `assets/app-shell.css`: the frame, about 450 lines with its comments. Copy it whole.
 - `assets/page.html` and `assets/workspace.html`: the markup of each kind, working. Open them.
 
 **Change:** the tokens at the top (map each to a colour or size the project already has; never add
