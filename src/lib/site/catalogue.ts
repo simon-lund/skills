@@ -72,6 +72,18 @@ export const catalogue: Entry[] = [
 		]
 	},
 	{
+		name: 'api-shape',
+		tagline: 'The shape of what others build on: parts that are composed, logic that is written out.',
+		rules: [
+			'build on primitives that exist',
+			"turn something down because it wasn't made here",
+			'change what current callers rely on',
+			'keep one vocabulary for acts',
+			'make every API error carry a stable code',
+			'start small and grow what works'
+		]
+	},
+	{
 		name: 'less-but-better',
 		tagline: 'Applies the manifest to whatever is being designed or reviewed.',
 		rules: 'all'
