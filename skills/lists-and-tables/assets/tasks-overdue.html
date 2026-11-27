@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Overdue · Tasks</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<link rel="stylesheet" href="lists-and-tables.css" />
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="page">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="index.html" aria-current="page">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+							<span>Tasks</span>
+						</a>
+					</li>
+					<li>
+						<a href="invoices.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-2.5-1.5L12 20l-2.5-1.5L7 20z" /><path d="M10 9h4M10 13h4" /></svg>
+							<span>Invoices</span>
+						</a>
+					</li>
+					<li>
+						<a href="revenue.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 19v-8M12 19V5M18 19v-6" /></svg>
+							<span>Revenue</span>
+						</a>
+					</li>
+					<li>
+						<a href="archive.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4" /></svg>
+							<span>Archive</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<header class="shell-bar">
+				<h1 class="shell-title">Tasks</h1>
+			</header>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<div class="set" data-set="list">
+					<div class="set-tools">
+						<ul class="set-filter" aria-label="Show">
+							<li><a href="index.html">All</a></li>
+							<li><a href="tasks-overdue.html" aria-current="page">Overdue</a></li>
+						</ul>
+						<p class="set-count" role="status">0 of 8 tasks</p>
+					</div>
+					<div class="set-state">
+						<h2>No tasks are overdue</h2>
+						<p>This filter shows the tasks whose date has passed.</p>
+						<a class="set-button" href="index.html">Show all tasks</a>
+					</div>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>

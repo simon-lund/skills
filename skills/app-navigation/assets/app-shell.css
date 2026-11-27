@@ -38,6 +38,12 @@
 	--shell-tabs-height: 3.5rem;
 	--shell-hit: 2.25rem; /* a row or a button under a mouse: 36px */
 	--shell-layer: 10; /* the bars, above the content; overlays go above this */
+
+	/* How far the frame's bars reach over whatever scrolls. Something sticky inside the content (a
+	   table's header, a bar of actions) stops there instead of sliding under them:
+	   `top: var(--shell-cover-top)`, `bottom: var(--shell-cover-bottom)`. */
+	--shell-cover-top: calc(var(--shell-bar-height) + env(safe-area-inset-top, 0px));
+	--shell-cover-bottom: calc(var(--shell-tabs-height) + env(safe-area-inset-bottom, 0px));
 }
 
 /* TRAP: density follows the pointer, not the width. A touch tablet is wide and still needs 44px;
@@ -51,6 +57,9 @@
 html {
 	/* TRAP: a jump to #anchor, or focus moving by Tab, lands under the sticky bar without this. */
 	scroll-padding-top: calc(var(--shell-bar-height) + env(safe-area-inset-top, 0px) + 1rem);
+	/* TRAP: and under the row of places at the bottom. To the browser a link behind that row is
+	   in view, so it doesn't scroll it out from under it. */
+	scroll-padding-bottom: var(--shell-cover-bottom);
 	/* TRAP: without a reserved gutter the frame shifts sideways between a short page and a long one. */
 	scrollbar-gutter: stable;
 }
@@ -265,6 +274,7 @@ body {
 @media (min-width: 37.5em) {
 	:root {
 		--shell-gutter: 2rem;
+		--shell-cover-bottom: 0px; /* the places are beside the content now, not under it */
 	}
 
 	.shell {
@@ -371,6 +381,9 @@ html:has(.shell[data-shell='workspace']) {
 	overflow: auto;
 	overscroll-behavior: contain;
 	scrollbar-gutter: stable;
+	/* the bars are outside this scroller, so nothing covers its edges */
+	--shell-cover-top: 0px;
+	--shell-cover-bottom: 0px;
 }
 
 .shell[data-shell='workspace'] .shell-nav {
@@ -415,6 +428,8 @@ html:has(.shell[data-shell='workspace']) {
 		overflow: auto;
 		overscroll-behavior: contain;
 		scrollbar-gutter: stable;
+		--shell-cover-top: 0px;
+		--shell-cover-bottom: 0px;
 	}
 
 	.shell[data-shell='split'] .shell-nav {

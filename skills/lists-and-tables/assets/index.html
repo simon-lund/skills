@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Tasks</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<link rel="stylesheet" href="lists-and-tables.css" />
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="page">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="index.html" aria-current="page">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+							<span>Tasks</span>
+						</a>
+					</li>
+					<li>
+						<a href="invoices.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-2.5-1.5L12 20l-2.5-1.5L7 20z" /><path d="M10 9h4M10 13h4" /></svg>
+							<span>Invoices</span>
+						</a>
+					</li>
+					<li>
+						<a href="revenue.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 19v-8M12 19V5M18 19v-6" /></svg>
+							<span>Revenue</span>
+						</a>
+					</li>
+					<li>
+						<a href="archive.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4" /></svg>
+							<span>Archive</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<header class="shell-bar">
+				<h1 class="shell-title">Tasks</h1>
+			</header>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<div class="set" data-set="list">
+					<div class="set-tools">
+						<ul class="set-filter" aria-label="Show">
+							<li><a href="index.html" aria-current="page">All</a></li>
+							<li><a href="tasks-overdue.html">Overdue</a></li>
+						</ul>
+						<p class="set-count" role="status">8 tasks</p>
+					</div>
+					<section aria-labelledby="today">
+						<h2 class="set-group" id="today">Today</h2>
+						<ul class="set-list" role="list">
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="1" />
+									<span class="set-hide">Done: Call the dentist</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Call the dentist</a>
+									<p class="set-note">Health</p>
+								</div>
+								<span class="set-meta">09:00</span>
+							</li>
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="2" checked />
+									<span class="set-hide">Done: Send the October invoice</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Send the October invoice</a>
+									<p class="set-note">Work</p>
+								</div>
+								<span class="set-meta">11:30</span>
+							</li>
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="3" />
+									<span class="set-hide">Done: Pick up the parcel</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Pick up the parcel</a>
+									<p class="set-fail">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 8v4.5M12 16h.01" /></svg>
+										The new time wasn't saved.
+										<button type="button">Try again</button>
+									</p>
+								</div>
+								<span class="set-meta">17:00</span>
+							</li>
+						</ul>
+					</section>
+					<section aria-labelledby="week">
+						<h2 class="set-group" id="week">This week</h2>
+						<ul class="set-list" role="list">
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="4" />
+									<span class="set-hide">Done: Book the train to Hamburg</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Book the train to Hamburg</a>
+									<p class="set-note">Travel</p>
+								</div>
+								<span class="set-meta">Wed</span>
+							</li>
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="5" />
+									<span class="set-hide">Done: Read the lease again and write down the questions about the heating, the deposit and the notice period</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Read the lease again and write down the questions about the heating, the deposit and the notice period</a>
+									<p class="set-note">Home</p>
+								</div>
+								<span class="set-meta">Thu</span>
+							</li>
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="6" />
+									<span class="set-hide">Done: Renew the library card</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Renew the library card</a>
+									<p class="set-note">Errands</p>
+								</div>
+								<span class="set-meta">Fri</span>
+							</li>
+						</ul>
+					</section>
+					<section aria-labelledby="later">
+						<h2 class="set-group" id="later">Later</h2>
+						<ul class="set-list" role="list">
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="7" />
+									<span class="set-hide">Done: Plan the summer trip</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Plan the summer trip</a>
+									<p class="set-note">Travel</p>
+								</div>
+								<span class="set-meta">12 Dec</span>
+							</li>
+							<li class="set-row">
+								<label class="set-tick">
+									<input type="checkbox" name="done" value="8" />
+									<span class="set-hide">Done: Back up the laptop</span>
+								</label>
+								<div class="set-main">
+									<a class="set-title" href="task.html">Back up the laptop</a>
+									<p class="set-note">Home</p>
+								</div>
+								<span class="set-meta">20 Dec</span>
+							</li>
+						</ul>
+					</section>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>

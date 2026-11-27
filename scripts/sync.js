@@ -1,5 +1,5 @@
 // `pnpm sync` writes the files a skill carries as a copy (the manifest into less-but-better, the
-// frame into app-navigation), so each installed skill is self-contained. `--check` (part of
+// frame into the skills that stand in it), so each installed skill is self-contained. `--check` (part of
 // `pnpm build` and `pnpm check`) only tells whether the copies are current, and reads every skill
 // once so a broken frontmatter fails here too.
 import { mkdirSync, writeFileSync } from 'node:fs';

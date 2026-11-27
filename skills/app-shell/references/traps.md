@@ -50,6 +50,10 @@ entry of a check that failed, or all of them before porting the base into a util
   `padding-bottom` of the bar's height plus the safe area, and that pair drifts apart.
 - **Fix, top bar:** `scroll-padding-top` on the scroller (`html` in a page), the bar's height plus
   a little air. It applies to anchor jumps and to focus moving by keyboard.
+- **Fix, focus under the lower bar:** `scroll-padding-bottom` of that bar's height
+  (`--shell-cover-bottom`). The bar takes its own space, but it still lies over the window's lower
+  edge: a link that takes focus behind it counts as in view, and the browser leaves it there.
+  Measured on 27 November 2026: a link 17px below the bar's upper edge stayed hidden without it.
 - **Utility classes:** `sticky bottom-0`; `scroll-pt-18` on `html` for a 56px bar.
 - **Source:** WCAG 2.2, 2.4.11 Focus Not Obscured (Minimum), level AA, which names sticky headers
   as the usual cause and `scroll-padding` as a sufficient technique (C43); MDN, `scroll-padding-top`.

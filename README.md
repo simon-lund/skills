@@ -43,7 +43,8 @@ what it is, why, and shows the text itself.**
 | --- | --- | --- |
 | `MANIFEST.md` | `scripts/content.js` | the front page: parts, and every list item as a rule with an anchor |
 | `MANIFEST.md` | `pnpm sync` | `skills/less-but-better/references/manifest.md`, so the installed skill is self-contained |
-| `skills/app-shell/assets/app-shell.css` | `pnpm sync` | `skills/app-navigation/assets/app-shell.css`: the CLI installs each skill's folder alone, so a skill carries what it stands on |
+| `skills/app-shell/assets/app-shell.css` | `pnpm sync` | the same file in `app-navigation` and `lists-and-tables`: the CLI installs each skill's folder alone, so a skill carries what it stands on |
+| `skills/app-navigation/assets/app-navigation.css` | `pnpm sync` | the same file in `lists-and-tables`, for Back on the pages a row leads to |
 | `skills/<name>/SKILL.md` | `scripts/content.js` | the skill's page: its description and its text |
 | `src/lib/site/catalogue.ts` | `library.ts` | the list of skills, each with a tagline and the rules it applies |
 
@@ -103,15 +104,16 @@ folder as plain files, on port 5176).
    Why it exists, Where it came from (the real moment, with its date), The rules behind it, How to
    tell it works, The skill. Only what happened goes on the page: no invented incident.
 
-A pattern skill (`app-shell`, `app-navigation`) also ships base code. Put it in `assets/`: plain
-CSS, and HTML pages that link the CSS beside them and each other. Every link in an example leads
-to a page that exists. Name the pages to open first as `demos` in the skill's catalogue entry, and
+A pattern skill (`app-shell`, `app-navigation`, `lists-and-tables`) also ships base code. Put it
+in `assets/`: plain CSS, and HTML pages that link the CSS beside them and each other. Every link
+in an example leads to a page that exists. Name the pages to open first as `demos` in the skill's catalogue entry, and
 put `SkillDemo` under `SkillTrigger`: the page then shows each in a phone-wide window and a
 desktop-wide one, from the same files an agent copies, and follows the links inside them.
 `SkillText` lists the code.
 
 The frames run no script and never load an address (the browser inside Claude's desktop app
-refuses that), so test an example as a real page too: under `/demos/` on the site, or with the
+refuses that). So a part that needs a script is `hidden` in the markup and shown by the script,
+and nothing stands dead in a frame. Test an example as a real page too: under `/demos/` on the site, or with the
 launch config `skills-assets` (http://localhost:5176/<name>/assets/<file>.html). A size class is a
 width, so it has to be seen in a real window, not only in the page's frames.
 

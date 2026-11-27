@@ -52,6 +52,26 @@ export const catalogue: Entry[] = [
 		]
 	},
 	{
+		name: 'lists-and-tables',
+		tagline: 'A set of things: its rows, a table that fits a phone, sorting, choosing, pages and its states.',
+		demos: [
+			{ file: 'assets/index.html', label: 'List' },
+			{ file: 'assets/invoices.html', label: 'Table' },
+			{ file: 'assets/revenue.html', label: 'Wide table' },
+			{ file: 'assets/loading.html', label: 'Loading' },
+			{ file: 'assets/error.html', label: 'Failed' }
+		],
+		rules: [
+			'design every state',
+			'keep local errors local',
+			'space a list so it groups',
+			'act, then offer Undo',
+			'strike through a done task',
+			'give every layer a visible way out',
+			"Measure, don't eyeball"
+		]
+	},
+	{
 		name: 'less-but-better',
 		tagline: 'Applies the manifest to whatever is being designed or reviewed.',
 		rules: 'all'

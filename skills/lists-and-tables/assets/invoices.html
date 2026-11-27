@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Invoices</title>
+		<link rel="stylesheet" href="app-shell.css" />
+		<link rel="stylesheet" href="lists-and-tables.css" />
+		<script src="select.js" defer></script>
+	</head>
+	<body>
+		<a class="shell-skip" href="#content">Skip to content</a>
+
+		<div class="shell" data-shell="page">
+			<nav class="shell-nav" aria-label="Main">
+				<ul class="shell-places">
+					<li>
+						<a href="index.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+							<span>Tasks</span>
+						</a>
+					</li>
+					<li>
+						<a href="invoices.html" aria-current="page">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-2.5-1.5L12 20l-2.5-1.5L7 20z" /><path d="M10 9h4M10 13h4" /></svg>
+							<span>Invoices</span>
+						</a>
+					</li>
+					<li>
+						<a href="revenue.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 19v-8M12 19V5M18 19v-6" /></svg>
+							<span>Revenue</span>
+						</a>
+					</li>
+					<li>
+						<a href="archive.html">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4" /></svg>
+							<span>Archive</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<header class="shell-bar">
+				<h1 class="shell-title">Invoices</h1>
+			</header>
+
+			<main class="shell-content" id="content" tabindex="-1">
+				<!-- A form, because rows can be chosen: Clear is its reset, and works without a script. -->
+				<form class="set" data-set="table">
+					<div class="set-tools">
+						<p class="set-count" role="status">1–10 of 14 invoices, newest first</p>
+					</div>
+
+					<table class="set-table">
+						<caption class="set-hide">Invoices</caption>
+						<thead>
+							<tr>
+								<!-- "select all" needs a script, so select.js shows it -->
+								<td class="set-pick-cell">
+									<label class="set-pick" hidden>
+										<input type="checkbox" data-set-all />
+										<span class="set-hide">Select all on this page</span>
+									</label>
+								</td>
+								<th scope="col">Invoice</th>
+								<th scope="col">Customer</th>
+								<th scope="col" class="set-minor">Issued</th>
+								<th scope="col" class="set-minor">Due</th>
+								<th scope="col" class="set-num">Amount, €</th>
+								<th scope="col" class="set-minor">Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1042" data-set-row />
+										<span class="set-hide">Select invoice 1042</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1042</a></th>
+								<td class="set-text">Northlight Studio <span class="set-under">Open, due <time datetime="2026-12-08">8 Dec</time></span></td>
+								<td class="set-minor"><time datetime="2026-11-24">24 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-12-08">8 Dec 2026</time></td>
+								<td class="set-num">1,240.00</td>
+								<td class="set-minor">Open</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1041" data-set-row />
+										<span class="set-hide">Select invoice 1041</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1041</a></th>
+								<td class="set-text">Sunrise Bakery <span class="set-under">Open, due <time datetime="2026-12-05">5 Dec</time></span></td>
+								<td class="set-minor"><time datetime="2026-11-21">21 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-12-05">5 Dec 2026</time></td>
+								<td class="set-num">86.50</td>
+								<td class="set-minor">Open</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1040" data-set-row />
+										<span class="set-hide">Select invoice 1040</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1040</a></th>
+								<td class="set-text">Hartmann and Partners, Attorneys at Law <span class="set-under">Open, due <time datetime="2026-12-02">2 Dec</time></span></td>
+								<td class="set-minor"><time datetime="2026-11-18">18 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-12-02">2 Dec 2026</time></td>
+								<td class="set-num">12,400.00</td>
+								<td class="set-minor">Open</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1039" data-set-row />
+										<span class="set-hide">Select invoice 1039</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1039</a></th>
+								<td class="set-text">Atelier Voss <span class="set-under">Paid</span></td>
+								<td class="set-minor"><time datetime="2026-11-14">14 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-28">28 Nov 2026</time></td>
+								<td class="set-num">310.00</td>
+								<td class="set-minor">Paid</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1038" data-set-row />
+										<span class="set-hide">Select invoice 1038</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1038</a></th>
+								<td class="set-text">Ring Kiosk <span class="set-under">Overdue, due <time datetime="2026-11-25">25 Nov</time></span></td>
+								<td class="set-minor"><time datetime="2026-11-11">11 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-25">25 Nov 2026</time></td>
+								<td class="set-num">42.00</td>
+								<td class="set-minor">Overdue</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1037" data-set-row />
+										<span class="set-hide">Select invoice 1037</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1037</a></th>
+								<td class="set-text">Northlight Studio <span class="set-under">Paid</span></td>
+								<td class="set-minor"><time datetime="2026-11-07">7 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-21">21 Nov 2026</time></td>
+								<td class="set-num">1,240.00</td>
+								<td class="set-minor">Paid</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1036" data-set-row />
+										<span class="set-hide">Select invoice 1036</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1036</a></th>
+								<td class="set-text">Chain Bike Shop <span class="set-under">Paid</span></td>
+								<td class="set-minor"><time datetime="2026-11-04">4 Nov 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-18">18 Nov 2026</time></td>
+								<td class="set-num">529.90</td>
+								<td class="set-minor">Paid</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1035" data-set-row />
+										<span class="set-hide">Select invoice 1035</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1035</a></th>
+								<td class="set-text">Lehmann Dental Practice <span class="set-under">Overdue, due <time datetime="2026-11-14">14 Nov</time></span></td>
+								<td class="set-minor"><time datetime="2026-10-31">31 Oct 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-14">14 Nov 2026</time></td>
+								<td class="set-num">2,180.00</td>
+								<td class="set-minor">Overdue</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1034" data-set-row />
+										<span class="set-hide">Select invoice 1034</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1034</a></th>
+								<td class="set-text">Atelier Voss <span class="set-under">Paid</span></td>
+								<td class="set-minor"><time datetime="2026-10-28">28 Oct 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-11">11 Nov 2026</time></td>
+								<td class="set-num">95.00</td>
+								<td class="set-minor">Paid</td>
+							</tr>
+							<tr>
+								<td class="set-pick-cell">
+									<label class="set-pick">
+										<input type="checkbox" name="invoice" value="1033" data-set-row />
+										<span class="set-hide">Select invoice 1033</span>
+									</label>
+								</td>
+								<th scope="row"><a class="set-title" href="invoice.html">1033</a></th>
+								<td class="set-text">Page One Books <span class="set-under">Paid</span></td>
+								<td class="set-minor"><time datetime="2026-10-24">24 Oct 2026</time></td>
+								<td class="set-minor"><time datetime="2026-11-07">7 Nov 2026</time></td>
+								<td class="set-num">164.20</td>
+								<td class="set-minor">Paid</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<nav class="set-pages" aria-label="Pages">
+						<a role="link" aria-disabled="true" tabindex="0">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" /></svg>
+							Previous
+						</a>
+						<ol>
+							<li><a href="invoices.html" aria-current="page"><span class="set-hide">Page </span>1</a></li>
+							<li><a href="invoices-2.html"><span class="set-hide">Page </span>2</a></li>
+						</ol>
+						<p>Page 1 of 2</p>
+						<a href="invoices-2.html" rel="next">
+							Next
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg>
+						</a>
+					</nav>
+
+					<!-- It appears with the first row chosen. In an app "Mark as paid" acts, then offers Undo. -->
+					<div class="set-bar" role="group" aria-label="The chosen invoices">
+						<output data-set-count="{n} selected" hidden></output>
+						<button type="button" class="set-button">Mark as paid</button>
+						<button type="reset" class="set-button">Clear</button>
+					</div>
+				</form>
+			</main>
+		</div>
+	</body>
+</html>

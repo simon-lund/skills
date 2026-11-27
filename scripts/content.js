@@ -236,6 +236,17 @@ export const copies = [
 		from: 'skills/app-shell/assets/app-shell.css',
 		to: 'skills/app-navigation/assets/app-shell.css',
 		note: '/* Generated from the skill app-shell (assets/app-shell.css) by `pnpm sync`. Edit the source, never this copy. */\n\n'
+	},
+	{
+		from: 'skills/app-shell/assets/app-shell.css',
+		to: 'skills/lists-and-tables/assets/app-shell.css',
+		note: '/* Generated from the skill app-shell (assets/app-shell.css) by `pnpm sync`. Edit the source, never this copy. */\n\n'
+	},
+	{
+		// Back, for the pages a row leads to
+		from: 'skills/app-navigation/assets/app-navigation.css',
+		to: 'skills/lists-and-tables/assets/app-navigation.css',
+		note: '/* Generated from the skill app-navigation (assets/app-navigation.css) by `pnpm sync`. Edit the source, never this copy. */\n\n'
 	}
 ];
 
