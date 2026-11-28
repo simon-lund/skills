@@ -1,9 +1,10 @@
 <script lang="ts">
 	import OneScroller from '#lib/figures/one-scroller.svelte';
 	import { Skill, SkillTrigger, SkillDemo, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/app-shell';
 </script>
 
-<Skill name="app-shell">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillDemo />

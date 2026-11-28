@@ -5,7 +5,10 @@ import type { Rule, SkillFile } from './types.js';
 
 export { manifest };
 
-/** A skill as its page shows it: the folder an agent installs, and what the catalogue says of it. */
+/**
+ * A skill as every page knows it: the folder an agent installs, and what the catalogue says of it.
+ * What its files hold is not here: its own page imports that (`virtual:skills/<name>`).
+ */
 export interface Skill extends SkillFile, Omit<Entry, 'rules'> {
 	/** The manifest's rules it applies. `all`: it reads the manifest whole. */
 	rules: 'all' | Rule[];
@@ -34,9 +37,12 @@ export const skills: Skill[] = catalogue.map((entry) => {
 	const file = files.find((f) => f.name === entry.name);
 	if (!file) throw new Error(`catalogue.ts lists "${entry.name}", and skills/${entry.name}/SKILL.md is missing`);
 	if (!pages.includes(entry.name)) throw new Error(`"${entry.name}" has no page: src/routes/skills/${entry.name}/+page.svelte`);
-	for (const demo of entry.demos ?? [])
-		if (!file.assets.some((asset) => asset.path === demo.file))
+	for (const demo of entry.demos ?? []) {
+		if (!file.files.includes(demo.file))
 			throw new Error(`catalogue.ts: "${entry.name}" runs ${demo.file}, and skills/${entry.name}/${demo.file} is missing`);
+		if (!demo.file.endsWith('.html'))
+			throw new Error(`catalogue.ts: "${entry.name}" runs ${demo.file}, and a frame shows only an HTML file`);
+	}
 	return { ...file, ...entry, rules: entry.rules === 'all' ? 'all' : entry.rules.map(rule) };
 });
 

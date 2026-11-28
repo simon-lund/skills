@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { Skill, SkillTrigger, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/less-but-better';
 </script>
 
-<Skill name="less-but-better">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillSection title="Install">

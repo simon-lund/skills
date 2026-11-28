@@ -61,19 +61,27 @@ Three things fail the build instead of going out wrong:
 Folders, catalogue and pages have to be the same set: a skill without a page, or a page without a
 skill, also stops the build.
 
+A skill is read in two parts, so a page downloads only the skill it shows:
+
+- **What it is**, for every page: its name, its description and the paths of its files
+  (`virtual:skills`). The sidebar, the front page and the checks above need no more.
+- **What its files hold**, for its own page: `SKILL.md` as it is and rendered, the references and
+  the base code (`virtual:skills/<name>`). A file that is a copy is not shipped again: the pages
+  that show it share the source's text, and each puts its copy's note before it.
+
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `MANIFEST.md` | the manifest |
 | `skills/<name>/` | one skill: `SKILL.md`, `references/` for what it reads on demand, `assets/` for base code it ships (CSS, HTML). Only what an agent needs: the CLI installs the whole folder |
-| `scripts/content.js` | reads the manifest and the skills; `vite.config.ts` hands them to the pages as `virtual:manifest` and `virtual:skills` |
+| `scripts/content.js` | reads the manifest and the skills; `vite.config.ts` hands them to the pages as modules: `virtual:manifest`, `virtual:skills` (every skill, without its files' text) and `virtual:skills/<name>` (what one skill's files hold) |
 | `scripts/sync.js` | `pnpm sync`: writes the copies; `--check` only tells |
-| `src/routes/demos/` | every file of a skill's `assets/` as a real page, e.g. `/demos/app-navigation/assets/index.html` |
+| `src/routes/demos/` | every file of a skill's `assets/` as a real page, e.g. `/demos/app-navigation/assets/index.html`. Written out on the server from `virtual:demos`, which no page imports |
 | `src/lib/site/` | the site's own parts: the sidebar, the rule list, the copyable command, `frame.svelte` (a document in a window of a set width), `skill/` (the parts of a skill's page), `figure/` (a rule as a picture) |
 | `src/lib/figures/` | one file per figure, and `index.ts`, which says which rule each belongs to |
 | `src/routes/+page.svelte` | the front page |
-| `src/routes/skills/<name>/+page.svelte` | a skill's page: what only a person writes (why, where from, how to tell it works), composed from the `Skill*` parts |
+| `src/routes/skills/<name>/+page.svelte` | a skill's page: what only a person writes (why, where from, how to tell it works), composed from the `Skill*` parts. It imports its own skill's files, `virtual:skills/<name>` |
 
 ## Run it
 
@@ -102,7 +110,10 @@ folder as plain files, on port 5176).
    each by a phrase of the rule.
 3. `src/routes/skills/<name>/+page.svelte`, composed like the others: `SkillTrigger`, Install,
    Why it exists, Where it came from (the real moment, with its date), The rules behind it, How to
-   tell it works, The skill. Only what happened goes on the page: no invented incident.
+   tell it works, The skill. Only what happened goes on the page: no invented incident. The page
+   imports its skill's files and hands them to `Skill`, which is how it says which skill it shows:
+   `import content from 'virtual:skills/<name>'`, then `<Skill {content}>`. Import no other
+   skill's files there, or the page downloads them too.
 
 A pattern skill (`app-shell`, `app-navigation`, `lists-and-tables`) also ships base code. Put it
 in `assets/`: plain CSS, and HTML pages that link the CSS beside them and each other. Every link

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import CopyButton from '../copy-button.svelte';
-	import { pageSkill } from './skill.svelte';
+	import { pageContent } from './skill.svelte';
 
 	/**
 	 * The skill itself, as the agent gets it: SKILL.md on a sheet, to read here or copy as it is on
 	 * disk. Under it the files it reads on demand and the base code it ships, each closed until
 	 * asked for.
 	 */
-	const current = pageSkill();
+	const current = pageContent();
 	const s = $derived(current());
 </script>
 

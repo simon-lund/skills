@@ -1,9 +1,10 @@
 <script lang="ts">
 	import OnePane from '#lib/figures/one-pane.svelte';
 	import { Skill, SkillTrigger, SkillDemo, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/app-navigation';
 </script>
 
-<Skill name="app-navigation">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillDemo />

@@ -39,19 +39,28 @@ export interface Manifest {
 	rules: Rule[];
 }
 
-/** One folder of skills/: what an agent installs. */
+/**
+ * One folder of skills/, what an agent installs, as every page knows it: what the skill is and
+ * which files it holds. What the files hold is `SkillContent`.
+ */
 export interface SkillFile {
 	/** The folder's name, and the frontmatter's. */
 	name: string;
 	/** The frontmatter's description: what an agent reads to decide when to load the skill. */
 	description: string;
 	license: string | null;
+	/** Every file of the skill, from its folder, SKILL.md first. */
+	files: string[];
+}
+
+/** What the files of one skill hold. Only that skill's page loads it. */
+export interface SkillContent {
+	/** The skill's name: its folder in skills/. */
+	name: string;
 	/** SKILL.md as it is on disk, frontmatter included. */
 	source: string;
 	/** The text under the frontmatter, rendered. */
 	html: string;
-	/** Every file of the skill, from its folder, SKILL.md first. */
-	files: string[];
 	/** The Markdown files it reads on demand, rendered: a path from its folder, then the text. */
 	references: { path: string; html: string }[];
 	/** The base code it ships (CSS, HTML, scripts), as text. */

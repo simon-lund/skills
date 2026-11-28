@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Frame from '../frame.svelte';
 	import Tablist from '../tablist.svelte';
-	import { pageSkill } from './skill.svelte';
+	import { pageContent, pageSkill } from './skill.svelte';
 
 	/**
 	 * The skill's base code, running: each example the catalogue names, in a phone-wide window and a
@@ -12,6 +12,9 @@
 	 */
 	const current = pageSkill();
 	const s = $derived(current());
+	// the files themselves: the examples and the stylesheets beside them
+	const content = pageContent();
+	const assets = $derived(content().assets);
 
 	const id = $props.id();
 	const demos = $derived(s.demos ?? []);
@@ -24,7 +27,7 @@
 	// Claude's desktop app loads no address into a frame at all.
 	const folder = $derived(demo ? demo.file.slice(0, demo.file.lastIndexOf('/') + 1) : '');
 	const pages = $derived.by(() => {
-		const beside = new Map(s.assets.filter((a) => a.path.startsWith(folder)).map((a) => [a.path.slice(folder.length), a.code]));
+		const beside = new Map(assets.filter((a) => a.path.startsWith(folder)).map((a) => [a.path.slice(folder.length), a.code]));
 		const whole = (html: string) =>
 			html
 				.replace(/<link rel="stylesheet" href="([^":]+)"\s*\/?>/g, (link, href) =>
@@ -32,7 +35,7 @@
 				)
 				.replace(/[ \t]*<script\b[^>]*><\/script>\n?/g, '');
 		return Object.fromEntries(
-			s.assets.filter((a) => a.path.startsWith(folder) && a.path.endsWith('.html')).map((a) => [a.path, whole(a.code)])
+			assets.filter((a) => a.path.startsWith(folder) && a.path.endsWith('.html')).map((a) => [a.path, whole(a.code)])
 		);
 	});
 

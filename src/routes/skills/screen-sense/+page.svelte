@@ -1,9 +1,10 @@
 <script lang="ts">
 	import OneStory from '#lib/figures/one-story.svelte';
 	import { Skill, SkillTrigger, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/screen-sense';
 </script>
 
-<Skill name="screen-sense">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillSection title="Install">

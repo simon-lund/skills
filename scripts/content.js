@@ -1,6 +1,8 @@
 // Reads the two sources of the site: MANIFEST.md (the rules) and skills/<name>/ (what an agent
 // installs). vite.config.ts hands both to the pages as virtual modules; sync.js uses the same
 // functions, so the site, the check and the generated copy never read the files differently.
+// A skill is read in two parts: what it is (readSkills, for every page) and what its files hold
+// (readSkillContent, for its own page), so a page carries only the skill it shows.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +11,7 @@ import { Marked } from 'marked';
 
 /**
  * @import { Tokens } from 'marked'
- * @import { Manifest, Part, Rule, SkillFile } from '../src/lib/site/types.ts'
+ * @import { Manifest, Part, Rule, SkillContent, SkillFile } from '../src/lib/site/types.ts'
  */
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
@@ -165,10 +167,44 @@ function filesOf(dir, under = '') {
 }
 
 /**
- * Every skill in skills/, checked against the Agent Skills specification (agentskills.io): the
- * name is the folder's, lower case with hyphens; the description is there and at most 1024
- * characters; the frontmatter is YAML a strict parser reads (a description with ": " in it has to
- * be quoted). A skill that fails stops the build, so nothing is published that an agent can't load.
+ * A skill's SKILL.md, checked against the Agent Skills specification (agentskills.io): the name is
+ * the folder's, lower case with hyphens; the description is there and at most 1024 characters; the
+ * frontmatter is YAML a strict parser reads (a description with ": " in it has to be quoted). A
+ * skill that fails stops the build, so nothing is published that an agent can't load.
+ * @param {string} name the skill's folder
+ */
+function readSkillMd(name) {
+	const where = `skills/${name}/SKILL.md`;
+	if (!existsSync(join(skillsDir, name, 'SKILL.md'))) throw new Error(`${where} is missing`);
+	const source = readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8');
+	let parsed;
+	try {
+		parsed = matter(source);
+	} catch (error) {
+		const why = error instanceof Error ? error.message : String(error);
+		throw new Error(`${where}: the frontmatter is not valid YAML (${why})`);
+	}
+	const { data, content } = parsed;
+	if (data.name !== name) throw new Error(`${where}: name is "${data.name}", the folder is "${name}"`);
+	if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64)
+		throw new Error(`${where}: a name is 1 to 64 lower-case letters, digits and single hyphens`);
+	if (typeof data.description !== 'string' || !data.description.trim())
+		throw new Error(`${where}: the description is missing`);
+	if (data.description.length > 1024)
+		throw new Error(`${where}: the description has ${data.description.length} characters, the limit is 1024`);
+	return {
+		/** SKILL.md as it is on disk. */
+		source,
+		/** The text under the frontmatter. */
+		content,
+		description: data.description.trim(),
+		license: typeof data.license === 'string' ? data.license : null
+	};
+}
+
+/**
+ * Every skill in skills/ as every page needs it: what it is and which files it holds, each
+ * SKILL.md checked. The text of the files is `readSkillContent`'s.
  * @returns {SkillFile[]}
  */
 export function readSkills() {
@@ -176,48 +212,54 @@ export function readSkills() {
 		.filter((name) => existsSync(join(skillsDir, name, 'SKILL.md')))
 		.sort()
 		.map((name) => {
-			const where = `skills/${name}/SKILL.md`;
-			const source = readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8');
-			let parsed;
-			try {
-				parsed = matter(source);
-			} catch (error) {
-				const why = error instanceof Error ? error.message : String(error);
-				throw new Error(`${where}: the frontmatter is not valid YAML (${why})`);
-			}
-			const { data, content } = parsed;
-			if (data.name !== name) throw new Error(`${where}: name is "${data.name}", the folder is "${name}"`);
-			if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64)
-				throw new Error(`${where}: a name is 1 to 64 lower-case letters, digits and single hyphens`);
-			if (typeof data.description !== 'string' || !data.description.trim())
-				throw new Error(`${where}: the description is missing`);
-			if (data.description.length > 1024)
-				throw new Error(`${where}: the description has ${data.description.length} characters, the limit is 1024`);
-			const files = filesOf(join(skillsDir, name));
-			return {
-				name,
-				description: data.description.trim(),
-				license: typeof data.license === 'string' ? data.license : null,
-				source,
-				// the text under the frontmatter; its # title becomes an h3, under the page's "The skill"
-				html: renderer({ headingOffset: 2 }).document(content),
-				files,
-				// what the skill reads on demand: every other Markdown file, a level further down
-				references: files
-					.filter((path) => path !== 'SKILL.md' && path.endsWith('.md'))
-					.map((path) => ({
-						path,
-						html: renderer({ headingOffset: 3 }).document(readFileSync(join(skillsDir, name, path), 'utf8'))
-					})),
-				// the base code it ships, as text; the site also serves each file under /demos
-				assets: files
-					.filter((path) => CODE.test(path))
-					.map((path) => ({ path, code: readFileSync(join(skillsDir, name, path), 'utf8') }))
-			};
+			const { description, license } = readSkillMd(name);
+			return { name, description, license, files: filesOf(join(skillsDir, name)) };
 		});
 }
 
+/**
+ * What the files of one skill hold, for the one page that shows them.
+ * @param {string} name the skill's folder
+ * @returns {SkillContent}
+ */
+export function readSkillContent(name) {
+	const { source, content } = readSkillMd(name);
+	const files = filesOf(join(skillsDir, name));
+	return {
+		name,
+		source,
+		// the text under the frontmatter; its # title becomes an h3, under the page's "The skill"
+		html: renderer({ headingOffset: 2 }).document(content),
+		// what the skill reads on demand: every other Markdown file, a level further down
+		references: files
+			.filter((path) => path !== 'SKILL.md' && path.endsWith('.md'))
+			.map((path) => ({
+				path,
+				html: renderer({ headingOffset: 3 }).document(readFileSync(join(skillsDir, name, path), 'utf8'))
+			})),
+		assets: assetsOf(name, files)
+	};
+}
+
 const CODE = /\.(css|html|js|ts|svelte|json|sh|py)$/;
+
+/**
+ * The base code a skill ships, as text.
+ * @param {string} name the skill's folder
+ * @param {string[]} files its files, as `filesOf` lists them
+ */
+const assetsOf = (name, files) =>
+	files.filter((path) => CODE.test(path)).map((path) => ({ path, code: readFileSync(join(skillsDir, name, path), 'utf8') }));
+
+/**
+ * Every skill's base code as it is on disk, one entry per file: what the site serves under /demos.
+ * @returns {{ skill: string, file: string, code: string }[]}
+ */
+export function readDemos() {
+	return readSkills().flatMap(({ name, files }) =>
+		assetsOf(name, files).map(({ path, code }) => ({ skill: name, file: path, code }))
+	);
+}
 
 /**
  * Files a skill carries as a copy, because the CLI installs each skill's folder on its own and a
@@ -259,3 +301,23 @@ export const copyInSync = (copy) =>
 
 /** The copies that are behind their source. */
 export const staleCopies = () => copies.filter((copy) => !copyInSync(copy));
+
+/**
+ * Whether a file is the source of a copy: one text that several skills' pages show.
+ * @param {string} path from the repository's root
+ */
+export const isCopied = (path) => copies.some((copy) => copy.from === path);
+
+/**
+ * Where the text of a skill's file comes from when the site holds it once for several pages: a
+ * copy is its note and then its source's text, and the source is its own. So the pages of the
+ * skills that carry one stylesheet ship it once between them, and each still shows the file as it
+ * is on disk. A copy that is behind its source is not one of these: it is shown as it is.
+ * @param {string} path the file, from the repository's root
+ * @returns {{ from: string, note: string } | undefined} `from` is from the repository's root too
+ */
+export function sharedText(path) {
+	const copy = copies.find((c) => c.to === path);
+	if (copy) return copyInSync(copy) ? { from: copy.from, note: copy.note } : undefined;
+	return isCopied(path) ? { from: path, note: '' } : undefined;
+}

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import OneHeadline from '#lib/figures/one-headline.svelte';
 	import { Skill, SkillTrigger, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/make-a-deck';
 </script>
 
-<Skill name="make-a-deck">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillSection title="Install">

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import PartsNotProps from '#lib/figures/parts-not-props.svelte';
 	import { Skill, SkillTrigger, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/api-shape';
 </script>
 
-<Skill name="api-shape">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillSection title="Install">

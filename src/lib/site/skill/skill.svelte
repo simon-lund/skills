@@ -1,11 +1,16 @@
 <script lang="ts" module>
 	import { getContext } from 'svelte';
 	import type { Skill } from '../library.js';
+	import type { SkillContent } from '../types.js';
 
 	const SKILL = Symbol('skill');
+	const CONTENT = Symbol('content');
 
 	/** The skill of the page a part stands on, as a getter. Call it while the part is set up. */
 	export const pageSkill = () => getContext<() => Skill>(SKILL);
+
+	/** What that skill's files hold (its text, the base code it ships), as a getter of the same kind. */
+	export const pageContent = () => getContext<() => SkillContent>(CONTENT);
 </script>
 
 <script lang="ts">
@@ -13,15 +18,20 @@
 	import { skill } from '../library.js';
 
 	interface Props {
-		/** The skill's name: its folder in skills/ and its entry in the catalogue. */
-		name: string;
+		/**
+		 * What the skill's files hold: the page's own import of `virtual:skills/<name>`, so the page
+		 * carries this skill's files and no other's. Its name says which skill the page shows: the
+		 * folder in skills/ and the entry in the catalogue.
+		 */
+		content: SkillContent;
 		children: Snippet;
 	}
 
-	let { name, children }: Props = $props();
+	let { content, children }: Props = $props();
 
-	const s = $derived(skill(name));
+	const s = $derived(skill(content.name));
 	setContext(SKILL, () => s);
+	setContext(CONTENT, () => content);
 </script>
 
 <svelte:head>

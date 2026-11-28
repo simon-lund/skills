@@ -1,9 +1,10 @@
 <script lang="ts">
 	import FitNotSqueeze from '#lib/figures/fit-not-squeeze.svelte';
 	import { Skill, SkillTrigger, SkillDemo, SkillSection, SkillInstall, SkillRules, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/lists-and-tables';
 </script>
 
-<Skill name="lists-and-tables">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillDemo />

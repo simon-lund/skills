@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { Skill, SkillTrigger, SkillSection, SkillInstall, SkillText } from '#lib/site/skill/index.js';
+	import content from 'virtual:skills/mike';
 </script>
 
-<Skill name="mike">
+<Skill {content}>
 	<SkillTrigger />
 
 	<SkillSection title="Install">
