@@ -1,6 +1,7 @@
 ---
 name: api-shape
 description: "Shapes the API of code that others build on: a shared component, a family of components, a hook or a small library. It follows two models: shadcn's modular parts (small units the caller composes, one folder each, code that lives in the project) and TanStack's written-out logic (no markup, one object of named options, features that are registered, state the caller can read and own). Use when creating or changing a shared component, hook, utility or library, or a registry of them; when a component collects props like title, icon, actionLabel or showFooter, or booleans that can contradict each other; when logic and markup are welded together; when a caller can't read or set a piece of state; when arguments are passed by position; before publishing a package."
+license: MIT
 ---
 
 # API shape: what others build on

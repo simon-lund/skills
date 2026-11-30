@@ -1,6 +1,7 @@
 ---
 name: less-but-better
 description: "Applies Simon Lund's design manifest, 'Less, but better' (Dieter Rams' process as a way of deciding, never a look; phones designed apart from tablets and up; dos and don'ts with their sources), to whatever is being designed or reviewed. Use when designing, building or refining a component, screen, app or design system, when a design looks 'generic' or 'just functional', when the user asks 'is this Rams', 'less but better', 'make this mine', or calls /less-but-better."
+license: MIT
 ---
 
 # Less but better: apply the manifest

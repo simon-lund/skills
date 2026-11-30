@@ -1,6 +1,7 @@
 ---
 name: screen-sense
 description: "Checks that a screen makes sense before judging how it looks, and exhausts every user path on it (CRUD and every action a person can take, MECE). Use when designing or reviewing any screen, mock, prototype, flow or marketing render of a product (the app, the website's phone, a deck slide of the app): does it tell one story for its moment, does every element earn its place, does anything contradict the rest or the live context, do input and answer look different. Then runs the design lenses (Jobs, Ive and Rams, Markkula, Nielsen Norman Group, Growth.Design). Use when the user asks 'does this make sense', 'would Jobs / Ive / Rams / NN/g / growth.design like this', before calling screens done, or calls /screen-sense."
+license: MIT
 ---
 
 # Screen sense: does this screen make sense right now?

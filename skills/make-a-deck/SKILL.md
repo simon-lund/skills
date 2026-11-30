@@ -1,6 +1,7 @@
 ---
 name: make-a-deck
 description: "Makes a slide deck that takes the form of its topic instead of a template: a map product is told on a map, a command-line tool is driven like a prompt, a brand speaks in its own colours and type. Covers the reader and the story (spine, title ladder), the stage (one layer behind all slides, modelled on the topic), the slides (one focal point, a picture that shows the headline) and the checks (cold read, squint, widths, sources). Use when the user asks for a deck, slides, a presentation, a pitch or a portfolio piece about a project, or says a deck looks generic, uniform or like a template."
+license: MIT
 ---
 
 # Make a deck: the deck takes the form of its topic

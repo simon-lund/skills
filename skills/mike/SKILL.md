@@ -1,6 +1,7 @@
 ---
 name: mike
 description: "Mike, the marketing feedback guy. Judges an ad, promo video, teaser, landing page, launch post, caption, App Store page or campaign the way Apple's marketing does, through Mike Markkula's 1977 Apple Marketing Philosophy (empathy, focus, impute) and Apple's ad craft. Use when the user asks for feedback on marketing work, asks 'is this a good ad', 'what would Apple marketing say', or calls /mike."
+license: MIT
 ---
 
 # Mike: marketing feedback, the Apple way

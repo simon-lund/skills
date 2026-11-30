@@ -1,6 +1,7 @@
 ---
 name: lists-and-tables
 description: "Builds a set of things as a list or a table: what a row holds and what it opens, numbers that line up, sorting, choosing several rows, pages, a header that stays in view, and the states of a set (loading, failed, empty, no results). A table fits a phone by dropping columns or scrolls in a region of its own, never by squeezing. Ships tested base CSS, a small script and working examples to copy. Use when building or fixing a list, a table, a data grid, a feed, search results or an inbox, or their empty and loading screens; when a table is wider than a phone, a sticky header doesn't stick, numbers don't line up, words break in their middle, a row can't be opened in a new tab, a long name pushes a row apart, or when sorting, filtering, pages or choosing several rows are added."
+license: MIT
 ---
 
 # Lists and tables: a set of things

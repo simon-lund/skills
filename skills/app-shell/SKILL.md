@@ -1,6 +1,7 @@
 ---
 name: app-shell
 description: "Builds the frame of an app: where the places to go, the bar with the title and the content sit, which of them scrolls, and how the frame changes between a phone and a tablet or desktop. Ships tested base CSS and markup to copy instead of deriving a layout from scratch. Use when starting an app, a dashboard or an admin tool, when adding a sidebar, a top bar or a bottom tab bar, when a layout has two scrollbars, a sidebar that scrolls away, content under a bar, a page that scrolls sideways or jumps on a phone, or when the user says a layout looks or feels wrong."
+license: MIT
 ---
 
 # App shell: the frame of an app

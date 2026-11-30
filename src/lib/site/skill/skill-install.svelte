@@ -4,7 +4,7 @@
 	import Tablist from '../tablist.svelte';
 	import { pageSkill } from './skill.svelte';
 
-	/** How to get the skill: with the skills CLI, or its folder by hand. */
+	/** How to get the skill: with the skills CLI, or its folder by hand. Then its licence, if it names one. */
 	const current = pageSkill();
 	const s = $derived(current());
 
@@ -50,6 +50,14 @@
 			</li>
 		</ol>
 	</div>
+
+	<!-- under either way of getting it: what a person may do with what they took -->
+	{#if s.license}
+		<p class="text-muted-foreground text-sm">
+			Free to use, change and pass on under the
+			<a href="https://github.com/{REPOSITORY}/blob/main/LICENSE">{s.license} licence</a>.
+		</p>
+	{/if}
 </div>
 
 <style>

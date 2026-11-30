@@ -1,6 +1,7 @@
 ---
 name: app-navigation
 description: "Builds the way between an app's screens: an address for every screen, Back that leads to the parent, a list beside the thing chosen from it on a wide window and one at a time on a phone, and where a person lands after each step. Ships tested base CSS, a small script and working examples to copy. Use when adding pages, a detail view, a list with its details, tabs within a page, Back or a path to an app; when Back leaves the app or does nothing, a reload loses the open item, a link can't be opened in a new tab, a list forgets its place, or two panes are squeezed onto a phone."
+license: MIT
 ---
 
 # App navigation: the way between screens
